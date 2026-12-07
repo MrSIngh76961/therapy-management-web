@@ -77,10 +77,10 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
     role === "therapist"
       ? { therapistId: user?.id, ...(clientId ? { clientId } : {}) }
       : role === "client"
-      ? { clientId: user?.id }
-      : clientId
-      ? { clientId }
-      : {};
+        ? { clientId: user?.id }
+        : clientId
+          ? { clientId }
+          : {};
   const all = useList("appointments", { ...base, sort: "start", dir: "asc" });
   const current = all.data?.find((a) => a.id === sel) ?? null;
 
@@ -101,21 +101,21 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
   const fields: FieldDef[] = [
     role === "client"
       ? {
-          name: "therapistId",
-          label: "Assigned therapist",
-          type: "select",
-          options: (links.data ?? [])
-            .filter((l) => l.status !== "ended")
-            .map((l) => ({ value: l.therapistId, label: l.therapistName })),
-        }
+        name: "therapistId",
+        label: "Assigned therapist",
+        type: "select",
+        options: (links.data ?? [])
+          .filter((l) => l.status !== "ended")
+          .map((l) => ({ value: l.therapistId, label: l.therapistName })),
+      }
       : {
-          name: "clientId",
-          label: "Select client",
-          type: "select",
-          options: (clients.data ?? [])
-            .filter((c) => c.status === "active")
-            .map((c) => ({ value: c.id, label: c.name })),
-        },
+        name: "clientId",
+        label: "Select client",
+        type: "select",
+        options: (clients.data ?? [])
+          .filter((c) => c.status === "active")
+          .map((c) => ({ value: c.id, label: c.name })),
+      },
     {
       name: "serviceId",
       label: "Consultation service",
@@ -185,24 +185,24 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
     },
     ...(role !== "client"
       ? [
-          {
-            key: "clientName",
-            header: "Patient",
-            sortable: true,
-            render: (a: Appointment) => <span className="font-bold text-[#1F191D]">{a.clientName}</span>,
-          },
-        ]
+        {
+          key: "clientName",
+          header: "Patient",
+          sortable: true,
+          render: (a: Appointment) => <span className="font-bold text-[#1F191D]">{a.clientName}</span>,
+        },
+      ]
       : []),
     ...(role !== "therapist"
       ? [
-          {
-            key: "therapistName",
-            header: "Clinician",
-            sortable: true,
-            hideBelow: "md" as const,
-            render: (a: Appointment) => <span className="font-bold text-[#71102F]">{a.therapistName}</span>,
-          },
-        ]
+        {
+          key: "therapistName",
+          header: "Clinician",
+          sortable: true,
+          hideBelow: "md" as const,
+          render: (a: Appointment) => <span className="font-bold text-[#71102F]">{a.therapistName}</span>,
+        },
+      ]
       : []),
     {
       key: "serviceName",
@@ -251,11 +251,10 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
                   key={m}
                   onClick={() => setMode(m)}
                   aria-pressed={mode === m}
-                  className={`flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-bold transition-all ${
-                    mode === m
-                      ? "border border-[#EBC3D3] bg-[#F4DCE6] text-[#71102F] shadow-xs"
-                      : "text-[#6E686F] hover:text-[#98143F]"
-                  }`}
+                  className={`flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-bold transition-all ${mode === m
+                    ? "border border-[#F0D0DC] bg-[#F7E5EC] text-[#71102F] shadow-xs"
+                    : "text-[#6E686F] hover:text-[#98143F]"
+                    }`}
                 >
                   <I className="size-3.5" />
                   {l}
@@ -352,7 +351,7 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
               <StatusBadge status={current.status} />
               <StatusBadge status={current.paymentStatus} label={`Payment: ${current.paymentStatus}`} />
               {current.calendarSynced && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#D0F3E5] px-2.5 py-0.5 text-[10px] font-black text-[#065F46]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#DDF7ED] px-2.5 py-0.5 text-[10px] font-black text-[#065F46]">
                   <Check className="size-3" />
                   Synced to Calendar
                 </span>
@@ -372,7 +371,7 @@ export function AppointmentsView({ role, clientId }: { role: Role; clientId?: st
               </div>
             )}
             {live.includes(current.status) && (
-              <div className="space-y-3 rounded-xl border border-[#EBC3D3] bg-[#FDECF1] p-4">
+              <div className="space-y-3 rounded-xl border border-[#F0D0DC] bg-[#FFF5F8] p-4">
                 <h3 className="text-xs font-black uppercase tracking-wider text-[#71102F]">
                   Session Actions & Controls
                 </h3>

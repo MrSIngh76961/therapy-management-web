@@ -30,11 +30,12 @@ type Props = Omit<HTMLMotionProps<"button">, "children"> & {
   size?: keyof typeof sizes;
   loading?: boolean;
   icon?: React.ReactNode;
+  iconRight?: React.ReactNode;
   children?: React.ReactNode;
 };
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { variant = "primary", size = "md", loading, icon, className, children, disabled, type = "button", ...rest },
+  { variant = "primary", size = "md", loading, icon, iconRight, className, children, disabled, type = "button", ...rest },
   ref,
 ) {
   const off = disabled || loading;
@@ -56,6 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
     >
       {loading ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : icon}
       {children}
+      {!loading && iconRight}
     </motion.button>
   );
 });

@@ -1,11 +1,18 @@
-"use client";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { portalHome, useAuth } from "@/components/auth/auth-provider";
+import type { Metadata } from "next";
+import { HomePageClient } from "@/components/marketing/home-page";
 
-export default function Home() {
-  const { user, ready } = useAuth();
-  const router = useRouter();
-  useEffect(() => { if (ready) router.replace(user ? portalHome[user.role] : "/login"); }, [ready, user, router]);
-  return <div className="grid min-h-screen place-items-center"><div className="skeleton h-10 w-40" /></div>;
+export const metadata: Metadata = {
+  title: "TheraFlow — Occupational Therapy & Clinic Management Software",
+  description:
+    "Therapy care and practice management all in one place. Purpose-built for occupational therapists, multi-therapy clinics, and clients.",
+  openGraph: {
+    title: "TheraFlow — Therapy Care, Practice Management All in One Place",
+    description:
+      "A secure, easy-to-use platform for occupational therapists and clinics to manage clients, sessions, documentation, billing, and outcomes.",
+    type: "website",
+  },
+};
+
+export default function HomePage() {
+  return <HomePageClient />;
 }

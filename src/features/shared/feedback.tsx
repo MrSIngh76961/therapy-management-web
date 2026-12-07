@@ -171,7 +171,7 @@ export function FeedbackView({ role }: { role: Role }) {
                   <p className="mt-2.5 text-xs leading-relaxed text-ink/85 whitespace-pre-wrap">{f.comment}</p>
 
                   {f.reply && (
-                    <div className="mt-3.5 rounded-xl border border-wine/20 bg-rose/40 p-3 text-xs">
+                    <div className="mt-3.5 rounded-xl border border-wine/20 bg-rose/30 p-3 text-xs">
                       <div className="mb-1 flex items-center gap-1.5 font-bold text-wine">
                         <MessageSquareReply className="size-3.5" />
                         Therapist Response
@@ -254,10 +254,10 @@ export function FeedbackView({ role }: { role: Role }) {
                 {rating === 5
                   ? "Excellent — Very supportive & insightful"
                   : rating === 4
-                  ? "Good — Helpful session"
-                  : rating === 3
-                  ? "Average — Met basic expectations"
-                  : "Needs improvement"}
+                    ? "Good — Helpful session"
+                    : rating === 3
+                      ? "Average — Met basic expectations"
+                      : "Needs improvement"}
               </div>
             </div>
           </div>

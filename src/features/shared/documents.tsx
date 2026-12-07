@@ -163,25 +163,25 @@ export function DocumentsView({ role, clientId }: { role: Role; clientId?: strin
           },
           ...(role !== "client" || d.uploadedBy === "client"
             ? [
-                {
-                  label: "Delete",
-                  icon: <Trash2 className="size-3.5" />,
-                  danger: true,
-                  onSelect: async () => {
-                    if (
-                      await confirm({
-                        title: `Delete ${d.name}?`,
-                        description: "This document will be permanently removed for all shared parties.",
-                        confirmLabel: "Delete Document",
-                        danger: true,
-                      })
-                    )
-                      remove.mutate(d.id, {
-                        onSuccess: () => toast("Document removed from vault", "info"),
-                      });
-                  },
+              {
+                label: "Delete",
+                icon: <Trash2 className="size-3.5" />,
+                danger: true,
+                onSelect: async () => {
+                  if (
+                    await confirm({
+                      title: `Delete ${d.name}?`,
+                      description: "This document will be permanently removed for all shared parties.",
+                      confirmLabel: "Delete Document",
+                      danger: true,
+                    })
+                  )
+                    remove.mutate(d.id, {
+                      onSuccess: () => toast("Document removed from vault", "info"),
+                    });
                 },
-              ]
+              },
+            ]
             : []),
         ]}
         columns={[
@@ -209,14 +209,14 @@ export function DocumentsView({ role, clientId }: { role: Role; clientId?: strin
           },
           ...(role === "therapist"
             ? [
-                {
-                  key: "clientName",
-                  header: "Client",
-                  sortable: true,
-                  hideBelow: "md" as const,
-                  render: (d: SharedDocument) => <span className="font-semibold text-ink/80">{d.clientName}</span>,
-                },
-              ]
+              {
+                key: "clientName",
+                header: "Client",
+                sortable: true,
+                hideBelow: "md" as const,
+                render: (d: SharedDocument) => <span className="font-semibold text-ink/80">{d.clientName}</span>,
+              },
+            ]
             : []),
           {
             key: "uploadedBy",
@@ -246,7 +246,7 @@ export function DocumentsView({ role, clientId }: { role: Role; clientId?: strin
 
       <Modal
         open={open}
-        onClose={busy ? () => {} : reset}
+        onClose={busy ? () => { } : reset}
         title="Upload to Secure Clinical Vault"
         description="Files are encrypted at rest and delivered through expiring signed URLs under DPDPA standards."
         footer={
@@ -297,7 +297,7 @@ export function DocumentsView({ role, clientId }: { role: Role; clientId?: strin
             className={cn(
               "rounded-2xl border-2 border-dashed p-7 text-center transition-all",
               isDragOver
-                ? "border-wine bg-rose/55 scale-[1.01]"
+                ? "border-wine bg-rose/40 scale-[1.01]"
                 : "border-line bg-gradient-to-b from-warm-ivory to-white hover:border-wine/40"
             )}
           >

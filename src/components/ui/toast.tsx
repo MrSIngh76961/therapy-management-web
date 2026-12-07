@@ -8,7 +8,7 @@ type ToastKind = "success" | "error" | "info";
 type ToastItem = { id: string; kind: ToastKind; message: string };
 type Ctx = { toast: (message: string, kind?: ToastKind) => void };
 
-const ToastCtx = createContext<Ctx>({ toast: () => {} });
+const ToastCtx = createContext<Ctx>({ toast: () => { } });
 export const useToast = () => useContext(ToastCtx);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -47,8 +47,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     t.kind === "error"
                       ? "size-4.5 shrink-0 text-[#FB7185]"
                       : t.kind === "success"
-                      ? "size-4.5 shrink-0 text-[#34D399]"
-                      : "size-4.5 shrink-0 text-[#60A5FA]"
+                        ? "size-4.5 shrink-0 text-[#34D399]"
+                        : "size-4.5 shrink-0 text-[#60A5FA]"
                   }
                 />
                 <span className="leading-snug">{t.message}</span>

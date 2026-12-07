@@ -90,11 +90,11 @@ export function ClientsPage() {
     const body = { ...v, therapistName: t?.name ?? "" };
     return edit === "new"
       ? create.mutateAsync({
-          ...body,
-          onboarding: "invited",
-          registration: "not_registered",
-          joined: new Date().toISOString(),
-        })
+        ...body,
+        onboarding: "invited",
+        registration: "not_registered",
+        joined: new Date().toISOString(),
+      })
       : update.mutateAsync({ ...body, id: (edit as Client).id });
   };
 
@@ -271,7 +271,7 @@ function ClientDrawer({
     >
       {c && (
         <div className="space-y-6">
-          <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-white via-[#FFF8FA] to-[#FFF4F7] p-4 border border-[#EBC3D3]">
+          <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-white via-[#FFF8FA] to-[#FFF4F7] p-4 border border-[#F0D0DC]">
             <Avatar name={c.name} size={58} />
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
@@ -289,7 +289,7 @@ function ClientDrawer({
             <KV label="Assigned Clinician">{c.therapistName}</KV>
             <KV label="Onboarding Date">{fmtDate(c.joined)}</KV>
           </div>
-          <div className="rounded-xl border border-[#EBC3D3] bg-[#FDECF1] p-3.5 text-xs text-[#71102F]">
+          <div className="rounded-xl border border-[#F0D0DC] bg-[#FFF5F8] p-3.5 text-xs text-[#71102F]">
             <b>DPDPA Privacy Notice:</b> Session clinical notes and live audio transcripts are private to the assigned therapist and are strictly excluded from clinic administrative views.
           </div>
           <div>

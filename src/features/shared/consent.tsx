@@ -140,20 +140,20 @@ export function ConsentView({ role, clientId }: { role: Role; clientId?: string 
         columns={[
           ...(therapist
             ? [
-                {
-                  key: "clientName",
-                  header: "Client",
-                  sortable: true,
-                  render: (c: Consent) => (
-                    <div className="flex items-center gap-2">
-                      <div className="grid size-7 place-items-center rounded-lg bg-rose text-wine font-bold text-xs">
-                        <User className="size-3.5" />
-                      </div>
-                      <span className="font-semibold text-ink">{c.clientName}</span>
+              {
+                key: "clientName",
+                header: "Client",
+                sortable: true,
+                render: (c: Consent) => (
+                  <div className="flex items-center gap-2">
+                    <div className="grid size-7 place-items-center rounded-lg bg-rose text-wine font-bold text-xs">
+                      <User className="size-3.5" />
                     </div>
-                  ),
-                },
-              ]
+                    <span className="font-semibold text-ink">{c.clientName}</span>
+                  </div>
+                ),
+              },
+            ]
             : []),
           {
             key: "type",

@@ -265,8 +265,8 @@ export function ClientDashboard() {
                         done[i]
                           ? "border-[#98143F] bg-gradient-to-br from-[#98143F] to-[#71102F] text-white shadow-xs"
                           : i === last + 1
-                          ? "border-[#98143F] bg-white text-[#98143F] ring-4 ring-[#98143F]/15"
-                          : "border-[#EDE4E8] bg-white text-[#B3ADB0]",
+                            ? "border-[#98143F] bg-white text-[#98143F] ring-4 ring-[#98143F]/15"
+                            : "border-[#EDE4E8] bg-white text-[#B3ADB0]",
                       )}
                     >
                       {done[i] ? <Check className="size-3.5 stroke-[3]" /> : i + 1}
@@ -283,7 +283,7 @@ export function ClientDashboard() {
                   <div className={cn("pb-5 pt-0.5 text-xs font-bold", done[i] ? "text-[#1F191D]" : "text-[#888188]")}>
                     <span>{s}</span>
                     {i === last + 1 && (
-                      <span className="ml-2.5 rounded-full bg-[#F4DCE6] px-2 py-0.5 text-[9px] font-black uppercase text-[#98143F]">
+                      <span className="ml-2.5 rounded-full bg-[#F7E5EC] px-2 py-0.5 text-[9px] font-black uppercase text-[#98143F]">
                         Next Milestone
                       </span>
                     )}
@@ -310,7 +310,7 @@ export function ClientDashboard() {
 
             <SectionCard variant="ivory" title="Next Clinical Session">
               {upcoming ? (
-                <div className="rounded-xl border border-[#EBC3D3] bg-gradient-to-br from-[#FDECF1] to-[#F4DCE6] p-4 text-xs">
+                <div className="rounded-xl border border-[#F0D0DC] bg-gradient-to-br from-[#FFF5F8] to-[#F7E5EC] p-4 text-xs">
                   <div className="font-black text-sm text-[#1F191D]">{fmtDate(upcoming.start)}</div>
                   <div className="mb-2 text-[#6E686F]">{upcoming.serviceName}</div>
                   <StatusBadge status={upcoming.status} />

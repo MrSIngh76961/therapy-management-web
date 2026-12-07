@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
       config.resolve.symlinks = false;
       config.cache = false;
     }
+    if (process.env.NODE_PATH) {
+      config.resolve.modules = [
+        ...(config.resolve.modules || ["node_modules"]),
+        ...process.env.NODE_PATH.split(";").filter(Boolean),
+      ];
+    }
     return config;
   },
 };
